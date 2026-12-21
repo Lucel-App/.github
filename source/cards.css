@@ -1,0 +1,68 @@
+/* Look of the profile images: black, white and one lilac, like lucel.app. */
+:root {
+  --fg: #f5f5f7; --dim: #a1a1a6; --dim2: #86868b; --link: #a98bff; --accent: #7b4ff0;
+  --display: -apple-system, 'system-ui', BlinkMacSystemFont, 'SF Pro Display', 'Inter Display', Inter, 'Helvetica Neue', sans-serif;
+  --text: -apple-system, 'system-ui', BlinkMacSystemFont, 'SF Pro Text', Inter, 'Helvetica Neue', sans-serif;
+  --shine: linear-gradient(100deg, #8f6bff 0%, #a98bff 28%, #efe7ff 46%, #c2a9ff 58%, #9a78ff 78%, #ff8fc7 118%);
+}
+/* Linux has no SF Pro: use the same fallback as the website there. */
+html.inter { --display: 'Inter Display', Inter, sans-serif; --text: Inter, sans-serif; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: transparent; }
+body { width: 100%; color: var(--fg); font: 400 17px/1.45 var(--text); letter-spacing: -0.2px; -webkit-font-smoothing: antialiased; }
+i { font-style: normal; }
+b { font-weight: 600; }
+svg { display: block; }
+
+.frame { position: relative; overflow: hidden; width: 100%; margin-bottom: 40px; border-radius: 32px; background: #000; isolation: isolate; }
+.frame::after { content: ''; position: absolute; inset: 0; z-index: 50; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); pointer-events: none; }
+.ico { --s: 47px; --zi-bg: #f1f1f4; flex: none; display: grid; place-items: center; width: var(--s); height: var(--s); border-radius: 23%; background: linear-gradient(180deg, #fff, #e4e4e9); color: #1d1d1f; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.35); }
+.ico svg { width: 62%; height: 62%; }
+.tone { --zi-bg: rgba(0, 0, 0, 0.42); color: #fff; background: var(--t); }
+.shine { background: var(--shine); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- Banner: the app in the middle, its modules around it ---------- */
+#banner { height: 534px; background: radial-gradient(46% 56% at 50% 68%, rgba(105, 66, 220, 0.5), transparent 72%), radial-gradient(30% 30% at 82% 92%, rgba(255, 110, 180, 0.13), transparent 70%), #000; }
+#banner h1 { position: relative; z-index: 4; padding-top: 52px; text-align: center; font: 700 73px/1.04 var(--display); letter-spacing: -1.7px; }
+.stage { --r: 372px; position: absolute; inset: 0; top: 340px; height: 0; perspective: 1700px; perspective-origin: 50% 0; transform-style: preserve-3d; }
+.tilt { position: absolute; left: 50%; top: 0; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-17deg); }
+.ringx { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.oc { --w: 142px; --h: 60px; position: absolute; left: calc(var(--w) / -2); top: calc(var(--h) / -2); width: var(--w); height: var(--h); transform-style: preserve-3d; transform: rotateY(calc(var(--i) * 360deg / 16)) translateZ(var(--r)); }
+.oc__f, .oc::after { position: absolute; inset: 0; border-radius: 18px; backface-visibility: hidden; }
+.oc__f { display: flex; align-items: center; gap: 11px; padding: 0 12px 0 9px; background: linear-gradient(180deg, #2f2d38, #17171b); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 20px 36px -18px #000; }
+.oc::after { content: ''; transform: rotateY(180deg); background: linear-gradient(180deg, rgba(169, 139, 255, 0.17), rgba(255, 255, 255, 0.05)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+.oc .ico { --s: 42px; }
+.oc b { font: 600 16px/1.12 var(--text); letter-spacing: -0.3px; }
+.core { position: absolute; left: 50%; top: -112px; width: 176px; height: 176px; margin-left: -88px; filter: drop-shadow(0 18px 60px rgba(123, 79, 240, 1)); }
+
+/* ---------- Three tiles, 360 px wide ---------- */
+.tile { display: flex; flex-direction: column; width: 360px; height: 400px; border-radius: 34px; background: linear-gradient(180deg, #1b1b1f, #0f0f12); }
+.tile header { display: flex; align-items: center; gap: 13px; padding: 26px 26px 0; font: 600 20px/1 var(--text); color: var(--dim); }
+.tile h2 { padding: 18px 26px 0; font: 700 33px/1.1 var(--display); letter-spacing: -0.6px; white-space: nowrap; }
+.tile h2 span { display: block; color: var(--dim2); }
+.scene { position: relative; flex: 1; margin-top: 24px; }
+.wall { background: url('src/wall.svg') center 74% / cover; }
+.ask { position: absolute; left: 50%; top: 0; width: 296px; margin-left: -148px; padding: 22px 18px 18px; border-radius: 0 0 30px 30px; background: #000; box-shadow: 0 24px 44px -16px rgba(0, 0, 0, 0.7); }
+.ask div { display: flex; align-items: center; gap: 12px; }
+.ask b { display: block; font-size: 19px; line-height: 1.25; }
+.ask small { display: block; color: #98989d; font-size: 16px; line-height: 1.25; }
+.ask .btns { margin-top: 16px; gap: 9px; }
+.btns b { flex: 1; padding: 11px; border-radius: 14px; background: rgba(255, 255, 255, 0.14); font-size: 17px; text-align: center; }
+.btns b:last-child { background: #0a84ff; }
+.mini { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); align-content: center; justify-items: center; gap: 15px 0; padding: 0 18px; background: rgba(12, 10, 40, 0.42); }
+.mini .ico { --s: 48px; }
+#gadgets { background: radial-gradient(80% 60% at 50% 110%, rgba(105, 66, 220, 0.55), transparent 72%), linear-gradient(180deg, #1b1b1f, #0f0f12); }
+.wallx { display: grid; grid-template-columns: repeat(7, 1fr); gap: 9px; padding: 0 26px; }
+.wallx .ico { --s: 100%; height: auto; aspect-ratio: 1; }
+.wallx .off { background: linear-gradient(180deg, #2b2b31, #1c1c20); color: #8d8d95; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+
+/* ---------- Banner on phones, 430 px wide ---------- */
+@media (max-width: 600px) {
+  #banner { height: 470px; border-radius: 26px; }
+  #banner h1 { padding-top: 40px; font-size: 54px; letter-spacing: -1.4px; }
+  #banner h1 .shine { display: block; }
+  .stage { --r: 258px; top: 322px; perspective: 1200px; }
+  .oc { --w: 98px; --h: 48px; } .oc__f { gap: 7px; padding: 0 6px; } .oc__f, .oc::after { border-radius: 14px; } .oc .ico { --s: 30px; } .oc b { font-size: 12.5px; }
+  .core { top: -84px; width: 132px; height: 132px; margin-left: -66px; }
+}
