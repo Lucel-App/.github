@@ -1,6 +1,3 @@
-// Shrinks a PNG from Playwright (8-bit RGBA) to a 256-color palette PNG with alpha, so README images stay small.
-// No dependencies: Node's zlib, median cut for the palette, light Floyd–Steinberg dithering against banding in the glows.
-//   const quantize = require('./quantize.cjs'); quantize(buffer) -> buffer
 const zlib = require('zlib');
 
 const SIG = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
@@ -34,7 +31,6 @@ function decode(png) {
 }
 
 function palette(px, size) {
-  // Sample, then median cut on RGBA (alpha weighted so the rounded corners get their own steps).
   const n = px.length / 4, step = Math.max(1, Math.floor(n / 200000)), pts = [];
   for (let i = 0; i < n; i += step) pts.push([px[i * 4], px[i * 4 + 1], px[i * 4 + 2], px[i * 4 + 3]]);
   let boxes = [pts];

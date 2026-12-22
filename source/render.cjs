@@ -1,9 +1,3 @@
-// Renders the profile images from cards.html into ../profile/assets.
-//
-//   node source/render.cjs               all images
-//   env STILLS=1 node source/render.cjs  skip the animated banner
-//
-// Needs Playwright with Chromium ($PLAYWRIGHT, or a plain `require('playwright')`) and ffmpeg with libwebp for the animation.
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
